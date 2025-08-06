@@ -1,0 +1,53 @@
+{
+    "name": "Section_02_Game_AI_Generation",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": 1,
+            "name": "Section_02_Game_AI_Generation_Trigger",
+            "type": "n8n-nodes-base.start",
+            "typeVersion": 1,
+            "position": [250, 300]
+        },
+        {
+            "parameters": {
+                "functionCode": "// Game AI Generation logic\nconst timestamp = new Date().toISOString();\nconst aiData = {\n  status: 'GENERATING',\n  timestamp: timestamp,\n  action: 'game_ai_generation',\n  game_types: ['pharmanation', 'mr_blacks_universe'],\n  ai_components: ['narrative', 'behavior', 'companions'],\n  message: 'Game AI generation initiated'\n};\n\nreturn { json: aiData };"
+            },
+            "id": 2,
+            "name": "Section_02_Game_AI_Generation_Processor",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [450, 300]
+        },
+        {
+            "parameters": {
+                "url": "http://localhost:8082/mcp/request",
+                "method": "POST",
+                "jsonParameters": true,
+                "bodyParametersJson": "{\"type\": \"game_ai_generation\", \"data\": {{$json}}}"
+            },
+            "id": 3,
+            "name": "Section_02_Game_AI_Generation_Claude",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 1,
+            "position": [650, 300]
+        }
+    ],
+    "connections": {
+        "Section_02_Game_AI_Generation_Trigger": {
+            "main": [[{
+                "node": "Section_02_Game_AI_Generation_Processor",
+                "type": "main",
+                "index": 0
+            }]]
+        },
+        "Section_02_Game_AI_Generation_Processor": {
+            "main": [[{
+                "node": "Section_02_Game_AI_Generation_Claude",
+                "type": "main",
+                "index": 0
+            }]]
+        }
+    },
+    "active": true
+}

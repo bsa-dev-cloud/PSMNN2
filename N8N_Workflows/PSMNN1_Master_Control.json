@@ -1,0 +1,40 @@
+{
+  "name": "PSMNN1_Master_Control",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "master_trigger",
+      "name": "🚀 PSMNN1 Master Control",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// PSMNN1 Master Control System\nconst sections = [\n  {id: 1, name: 'System_Bootstrap', port: 8001},\n  {id: 2, name: 'Game_AI_Generation', port: 8002},\n  {id: 3, name: 'Narrative_Engine', port: 8003},\n  {id: 4, name: 'Moral_Simulation', port: 8004},\n  {id: 5, name: 'Faction_Balancer', port: 8005},\n  {id: 6, name: 'Market_Dynamics', port: 8006},\n  {id: 7, name: 'Political_Simulation', port: 8007},\n  {id: 8, name: 'Voice_Interaction', port: 8008},\n  {id: 9, name: 'Portal_Timeline', port: 8009},\n  {id: 10, name: 'Sprunkie_AI', port: 8010},\n  {id: 11, name: 'Procedural_Worlds', port: 8011},\n  {id: 12, name: 'Claude_Super_Code', port: 8012},\n  {id: 13, name: 'Real_Time_Sync', port: 8013},\n  {id: 14, name: 'Unity_Backend_Link', port: 8014},\n  {id: 15, name: 'DLC_Engine', port: 8015},\n  {id: 16, name: 'Claude_Analytics', port: 8016},\n  {id: 17, name: 'Deployment_Handler', port: 8017},\n  {id: 18, name: 'Container_Restarter', port: 8018},\n  {id: 19, name: 'Redis_DB_Handling', port: 8019},\n  {id: 20, name: 'Event_Watcher', port: 8020},\n  {id: 21, name: 'Dev_Notifier', port: 8021},\n  {id: 22, name: 'VST3_Creator_Quantum', port: 8022}\n];\n\nconst masterStatus = {\n  total_sections: 22,\n  system_state: 'initializing',\n  timestamp: new Date().toISOString(),\n  sections: sections.map(s => ({...s, status: 'pending'})),\n  games: [\n    {name: 'PharmaNation_3D', port: 8059, status: 'pending'},\n    {name: 'Mr_Blacks_Universe', port: 8061, status: 'pending'}\n  ]\n};\n\nreturn [{json: masterStatus}];"
+      },
+      "id": "master_controller",
+      "name": "🎛️ System Controller",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "command": "python C:/Users/james/OneDrive/Desktop/PSMNN1/MULTIPORT_SYSTEM_ORCHESTRATOR.py",
+        "options": {}
+      },
+      "id": "launch_orchestrator",
+      "name": "🚀 Launch Orchestrator",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "🚀 PSMNN1 Master Control": {"main": [["🎛️ System Controller"]]},
+    "🎛️ System Controller": {"main": [["🚀 Launch Orchestrator"]]}
+  },
+  "active": true,
+  "settings": {}
+}

@@ -1,0 +1,4 @@
+manager:
+ version: 1.0.0
+ port_range: [8000, 9000]
+ dashboard_port: 9000

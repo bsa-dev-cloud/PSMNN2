@@ -1,0 +1,62 @@
+{
+    "projectName": "PharmaNation_3D",
+    "version": "1.0.0",
+    "description": "Sophisticated multi-faction criminal empire MMO with AI-driven narrative generation",
+    "gameType": "MMO",
+    "maxPlayers": 1000,
+    "factions": {
+        "street_dealers": {
+            "name": "Street Dealers",
+            "description": "Small-time dealers working the streets",
+            "starting_money": 1000,
+            "starting_territory": 1,
+            "special_abilities": ["stealth", "street_knowledge"]
+        },
+        "drug_cartels": {
+            "name": "Drug Cartels",
+            "description": "Organized crime syndicates with international reach",
+            "starting_money": 10000,
+            "starting_territory": 5,
+            "special_abilities": ["violence", "corruption", "supply_chains"]
+        },
+        "law_enforcement": {
+            "name": "Law Enforcement",
+            "description": "Police and federal agents fighting the drug trade",
+            "starting_money": 5000,
+            "starting_territory": 3,
+            "special_abilities": ["investigation", "raids", "arrests"]
+        },
+        "big_pharma": {
+            "name": "Big Pharma",
+            "description": "Pharmaceutical corporations with legitimate and illegitimate operations",
+            "starting_money": 50000,
+            "starting_territory": 2,
+            "special_abilities": ["research", "lobbying", "regulation_influence"]
+        }
+    },
+    "economy": {
+        "base_street_price": 100,
+        "base_wholesale_price": 75,
+        "demand_volatility": 0.3,
+        "supply_volatility": 0.25,
+        "inflation_rate": 0.02
+    },
+    "moral_system": {
+        "enabled": true,
+        "consequences_enabled": true,
+        "educational_mode": true,
+        "research_data_collection": true
+    },
+    "ai_integration": {
+        "claude_mcp_endpoint": "http://localhost:8082",
+        "narrative_generation": true,
+        "behavioral_modeling": true,
+        "addiction_simulation": true
+    },
+    "unity_settings": {
+        "version": "2023.3.f1",
+        "render_pipeline": "URP",
+        "target_platform": "PC",
+        "build_type": "Development"
+    }
+}

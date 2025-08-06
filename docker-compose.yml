@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  psmnn1:
+    build: .
+    ports:
+      - "8050:8050"  # Ultimate 5D GUI
+      - "8051:8051"  # Business Dashboard
+      - "8052:8052"  # Neural Visualizer
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./backups:/app/backups
+    environment:
+      - PSMNN_MODE=production
+      - PSMNN_LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8050/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

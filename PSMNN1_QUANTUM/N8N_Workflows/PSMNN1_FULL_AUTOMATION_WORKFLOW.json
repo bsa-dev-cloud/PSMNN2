@@ -1,0 +1,224 @@
+{
+    "name": "PSMNN1_Full_Autonomous_Creation_System",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "1",
+            "name": "Start",
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "command": "ls C:/Users/James/Desktop/PSMNN1/PharmaNation && ls C:/Users/James/Desktop/PSMNN1/Mr_Blacks_Universe",
+                "options": {}
+            },
+            "id": "2",
+            "name": "Scan Game Directories",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "url": "http://localhost:8082/mcp/request",
+                "method": "POST",
+                "jsonParameters": true,
+                "options": {},
+                "bodyParametersJson": "{\"prompt\": \"Analyze project and create full game build instructions.\", \"type\": \"analysis\"}"
+            },
+            "id": "3",
+            "name": "Claude Analysis",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 1,
+            "position": [
+                650,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "command": "blender --background --python create_pharmanation.py",
+                "options": {}
+            },
+            "id": "4",
+            "name": "Blender 3D Build",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                850,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "command": "python create_mr_black.py",
+                "options": {}
+            },
+            "id": "5",
+            "name": "Mr. Black Game Build",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1050,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "command": "start chrome http://localhost:8501",
+                "options": {}
+            },
+            "id": "6",
+            "name": "Launch GUI Viewer",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "command": "python launch_all_ports.py",
+                "options": {}
+            },
+            "id": "7",
+            "name": "Launch All GUI Ports",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1450,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "command": "python diagnostics.py",
+                "options": {}
+            },
+            "id": "8",
+            "name": "Run System Diagnostics",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1650,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "command": "python archive_results.py",
+                "options": {}
+            },
+            "id": "9",
+            "name": "Archive Final Results",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1850,
+                300
+            ]
+        }
+    ],
+    "connections": {
+        "Start": {
+            "main": [
+                [
+                    {
+                        "node": "Scan Game Directories",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Scan Game Directories": {
+            "main": [
+                [
+                    {
+                        "node": "Claude Analysis",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Claude Analysis": {
+            "main": [
+                [
+                    {
+                        "node": "Blender 3D Build",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Blender 3D Build": {
+            "main": [
+                [
+                    {
+                        "node": "Mr. Black Game Build",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Mr. Black Game Build": {
+            "main": [
+                [
+                    {
+                        "node": "Launch GUI Viewer",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Launch GUI Viewer": {
+            "main": [
+                [
+                    {
+                        "node": "Launch All GUI Ports",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Launch All GUI Ports": {
+            "main": [
+                [
+                    {
+                        "node": "Run System Diagnostics",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Run System Diagnostics": {
+            "main": [
+                [
+                    {
+                        "node": "Archive Final Results",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": true,
+    "settings": {},
+    "id": "1001"
+}

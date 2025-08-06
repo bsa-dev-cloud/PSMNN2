@@ -1,0 +1,166 @@
+{
+  "system": {
+    "version": "6.1_ULTRA",
+    "name": "Phoenix Spiral Mycelium Neural Network",
+    "description": "Autonomous AI Ecosystem",
+    "created": "2025-07-21T18:09:39.049279",
+    "auto_evolution": true,
+    "debug_mode": false,
+    "log_level": "INFO"
+  },
+  "network": {
+    "host": "127.0.0.1",
+    "port_assignments": {
+      "ultimate_gui": 8888,
+      "claude_mcp": 9000,
+      "neural_spiral": 8050,
+      "business_engine": 8051,
+      "game_factory": 8052,
+      "audio_studio": 8053,
+      "legal_engine": 8054,
+      "agricultural": 8055,
+      "evolution": 8056,
+      "mcp_coordination": 8057
+    },
+    "timeout": 30,
+    "max_connections": 100,
+    "enable_websockets": true
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "psmnn_brain.db",
+    "auto_backup": true,
+    "backup_interval_hours": 24,
+    "max_backups": 30,
+    "vacuum_interval_days": 7
+  },
+  "autonomous_ai": {
+    "claude_integration": {
+      "enabled": true,
+      "max_commands_per_minute": 60,
+      "auto_decision_making": true,
+      "neural_expansion_threshold": 0.8,
+      "evolution_trigger_interval": 3600
+    },
+    "neural_network": {
+      "initial_capacity": 1.0,
+      "max_capacity": 100.0,
+      "growth_rate": 0.1,
+      "spiral_frequency": 10.0,
+      "phoenix_energy_threshold": 75.0
+    },
+    "business_intelligence": {
+      "opportunity_detection": true,
+      "market_analysis": true,
+      "revenue_optimization": true,
+      "trend_tracking": true,
+      "auto_app_generation": false
+    }
+  },
+  "performance": {
+    "gui_update_interval_ms": 100,
+    "max_data_points": 100,
+    "thread_pool_size": 10,
+    "memory_limit_mb": 2048,
+    "cpu_usage_limit": 80.0,
+    "enable_gpu_acceleration": true
+  },
+  "components": {
+    "supreme_gui": {
+      "enabled": true,
+      "theme": "phoenix",
+      "animations": true,
+      "3d_visualizations": true,
+      "real_time_updates": true
+    },
+    "multi_port_system": {
+      "enabled": true,
+      "auto_restart_failed": true,
+      "health_check_interval": 30,
+      "graceful_shutdown_timeout": 10
+    },
+    "subsystems": {
+      "game_development": {
+        "unity_integration": false,
+        "unreal_integration": false,
+        "gamemaker_integration": true,
+        "blender_mcp": false
+      },
+      "audio_production": {
+        "vst3_support": true,
+        "real_time_processing": true,
+        "neural_synthesis": true,
+        "sample_rate": 44100
+      },
+      "legal_automation": {
+        "document_generation": true,
+        "compliance_monitoring": true,
+        "contract_analysis": false
+      },
+      "agricultural_iot": {
+        "sensor_networks": false,
+        "automation_control": false,
+        "data_analytics": true
+      }
+    }
+  },
+  "security": {
+    "localhost_only": true,
+    "api_rate_limiting": true,
+    "encryption_enabled": false,
+    "audit_logging": true,
+    "session_timeout": 3600
+  },
+  "visualization": {
+    "neural_spiral": {
+      "node_size_range": [
+        5,
+        20
+      ],
+      "energy_color_scale": "plasma",
+      "rotation_speed": 1.0,
+      "trail_length": 50
+    },
+    "business_intelligence": {
+      "chart_types": [
+        "line",
+        "bar",
+        "scatter"
+      ],
+      "color_scheme": [
+        "#32CD32",
+        "#FFD700",
+        "#FF6B35",
+        "#4ECDC4"
+      ],
+      "animation_duration": 1000
+    },
+    "phoenix_theme": {
+      "primary_color": "#FF6B35",
+      "secondary_color": "#4ECDC4",
+      "accent_color": "#FFD700",
+      "background_gradient": true,
+      "glow_effects": true
+    }
+  },
+  "monitoring": {
+    "system_health": {
+      "cpu_monitoring": true,
+      "memory_monitoring": true,
+      "disk_monitoring": true,
+      "network_monitoring": true
+    },
+    "alerts": {
+      "high_cpu_threshold": 90.0,
+      "low_memory_threshold": 0.1,
+      "disk_space_threshold": 0.05,
+      "enable_notifications": false
+    },
+    "logging": {
+      "log_rotation": true,
+      "max_log_size_mb": 100,
+      "log_retention_days": 30,
+      "detailed_debugging": false
+    }
+  }
+}

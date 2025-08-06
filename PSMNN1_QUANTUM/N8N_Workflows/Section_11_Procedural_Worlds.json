@@ -1,0 +1,100 @@
+{
+    "name": "Section_11_Procedural_Worlds",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": 1,
+            "name": "Section_11_Procedural_Worlds_Trigger",
+            "type": "n8n-nodes-base.start",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "functionCode": "// Generate procedural world data\nconst timestamp = new Date().toISOString();\nconst worldData = {\n  status: 'GENERATING',\n  timestamp: timestamp,\n  action: 'procedural_generation',\n  world_type: 'multiverse_dimension',\n  seed: Math.floor(Math.random() * 1000000),\n  message: 'Procedural world generation initiated'\n};\n\nreturn { json: worldData };"
+            },
+            "id": 2,
+            "name": "Section_11_Procedural_Worlds_Processor",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "string": [
+                        {
+                            "value1": "={{$json[\"status\"]}}",
+                            "operation": "notEqual",
+                            "value2": "error"
+                        }
+                    ]
+                }
+            },
+            "id": 3,
+            "name": "Section_11_Procedural_Worlds_Validator",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 1,
+            "position": [
+                650,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "url": "http://localhost:8061/dimensions",
+                "method": "GET"
+            },
+            "id": 4,
+            "name": "Section_11_Procedural_Worlds_Logger",
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 1,
+            "position": [
+                850,
+                200
+            ]
+        }
+    ],
+    "connections": {
+        "Section_11_Procedural_Worlds_Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Section_11_Procedural_Worlds_Processor",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Section_11_Procedural_Worlds_Processor": {
+            "main": [
+                [
+                    {
+                        "node": "Section_11_Procedural_Worlds_Validator",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Section_11_Procedural_Worlds_Validator": {
+            "main": [
+                [
+                    {
+                        "node": "Section_11_Procedural_Worlds_Logger",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": true
+}

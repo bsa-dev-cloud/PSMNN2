@@ -1,0 +1,27 @@
+{
+  "name": "PharmaNation_3D_Ultimate",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "pharma_trigger",
+      "name": "💊 PharmaNation Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// PharmaNation 3D Multi-Faction MMO System\nconst factionSystem = {\n  street_dealers: { territories: 45, influence: 'street', specialization: 'distribution' },\n  drug_cartels: { territories: 15, influence: 'international', specialization: 'production' },\n  pharmaceutical_corps: { territories: 8, influence: 'regulatory', specialization: 'legal_manufacturing' },\n  law_enforcement: { territories: 32, influence: 'governmental', specialization: 'interdiction' }\n};\n\nconst marketDynamics = {\n  street_price_volatility: Math.random() * 100,\n  prescription_abuse_rate: Math.random() * 30 + 10,\n  law_enforcement_pressure: Math.random() * 100,\n  public_health_impact: Math.random() * 100,\n  political_corruption_level: Math.random() * 100\n};\n\nconsole.log('💊 PharmaNation 3D System Loading...');\nconsole.log(`🏭 Active Factions: ${Object.keys(factionSystem).length}`);\n\nreturn [{ json: { factions: factionSystem, market: marketDynamics } }];"
+      },
+      "id": "faction_engine",
+      "name": "🏭 Faction Engine",
+      "type": "n8n-nodes-base.function", 
+      "typeVersion": 1,
+      "position": [450, 300]
+    }
+  ],
+  "connections": {
+    "💊 PharmaNation Start": {"main": [["🏭 Faction Engine"]]}
+  },
+  "active": true
+}

@@ -1,0 +1,18 @@
+{
+  "system": {
+    "name": "PSMNN1",
+    "version": "3.0.0",
+    "installed": "2025-07-23T14:13:16.526017",
+    "base_path": "C:\\Users\\james\\OneDrive\\Desktop\\PSMNN1"
+  },
+  "gui": {
+    "port": 8050,
+    "host": "127.0.0.1",
+    "debug": true
+  },
+  "neural": {
+    "coherence_threshold": 0.8,
+    "max_nodes": 10000,
+    "spiral_layers": 12
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "psmnn-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Filesystem Server for PSMNN",
+  "main": "mcp_filesystem_server.js",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.2.0"
+  }
+}

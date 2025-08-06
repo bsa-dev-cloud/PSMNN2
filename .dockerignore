@@ -1,0 +1,133 @@
+# PSMNN1 Docker Ignore File
+# Exclude large files and directories from Docker build context
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+venv_ultra_fixed/
+psmnn1_v7_env/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Log files
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup
+*_backup_*
+BACKUP_DEPRECATED/
+
+# Large media files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.mp3
+*.wav
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.ico
+
+# Game assets and large binaries
+assets/
+audio/
+audio_music/
+visual/
+loading_videos/
+shared_assets/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Documentation
+*.md
+*.txt
+*.pdf
+*.doc
+*.docx
+
+# Version control
+.git/
+.gitignore
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+
+# Node modules
+node_modules/
+npm-debug.log*
+
+# Docker files (don't include other docker files)
+Dockerfile.*
+docker-compose*.yml
+!Dockerfile.psmnn1
+
+# Large directories we don't need in container
+GAME_UNIVERSES/
+Mr_Blacks_Universe/
+PharmaNation/
+BUSINESS_AUTOMATION/
+CREATIVE_DESIGN_FACTORY/
+DATA_ANALYTICS_ENGINE/
+INTELLIGENCE_GATHERING/
+
+# Config files with sensitive data
+.env
+*.key
+*.pem
+*.crt
+
+# Test files
+test_*.py
+*_test.py
+tests/
+
+# Large packages
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Any file over 10MB
+*.bin
+
+# Keep only essential Python files
+# This should reduce context from 1.66GB to under 50MB

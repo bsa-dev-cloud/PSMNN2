@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "system": "PSMNN1",
+    "version": "3.0.0",
+    "installed": "2025-07-23T14:13:16.521007"
+  },
+  "modules": {
+    "neural_processor": {
+      "status": "ACTIVE",
+      "capabilities": [
+        "neural_processing",
+        "pattern_recognition"
+      ]
+    },
+    "gui_controller": {
+      "status": "ACTIVE",
+      "capabilities": [
+        "visualization",
+        "user_interaction"
+      ]
+    }
+  }
+}

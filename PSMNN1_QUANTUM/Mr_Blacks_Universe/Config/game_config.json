@@ -1,0 +1,93 @@
+{
+    "projectName": "Mr_Blacks_Universe",
+    "version": "1.0.0", 
+    "description": "3D Multiverse Battle Royale with 8 Mr. Black character variants and AI-powered Sprunkie companions",
+    "gameType": "Battle Royale",
+    "maxPlayersPerMatch": 8,
+    "dimensions": [
+        {
+            "name": "Origin",
+            "description": "The original dimension where Mr. Black was born",
+            "environmental_effects": ["normal_physics"],
+            "special_features": ["balanced_combat"]
+        },
+        {
+            "name": "Shadow Realm", 
+            "description": "A dark dimension where shadows come alive",
+            "environmental_effects": ["reduced_visibility", "shadow_powers"],
+            "special_features": ["stealth_bonuses"]
+        },
+        {
+            "name": "Digital Space",
+            "description": "A cyberpunk dimension made of pure data",
+            "environmental_effects": ["digital_glitches", "tech_enhancement"],
+            "special_features": ["hacking_abilities"]
+        },
+        {
+            "name": "Inferno",
+            "description": "A hellish dimension of fire and brimstone",
+            "environmental_effects": ["fire_damage", "heat_exhaustion"],
+            "special_features": ["fire_immunity_zones"]
+        },
+        {
+            "name": "Frozen Wasteland",
+            "description": "An icy dimension of eternal winter",
+            "environmental_effects": ["ice_damage", "slippery_surfaces"],
+            "special_features": ["ice_powers"]
+        },
+        {
+            "name": "The Void",
+            "description": "A dimension of nothingness and cosmic horror",
+            "environmental_effects": ["gravity_anomalies", "void_corruption"],
+            "special_features": ["void_walking"]
+        },
+        {
+            "name": "Temporal Zone",
+            "description": "A dimension where time flows differently",
+            "environmental_effects": ["time_dilation", "temporal_loops"],
+            "special_features": ["time_manipulation"]
+        },
+        {
+            "name": "Quantum Realm",
+            "description": "A dimension governed by quantum mechanics",
+            "environmental_effects": ["quantum_tunneling", "superposition"],
+            "special_features": ["quantum_abilities"]
+        }
+    ],
+    "mr_black_variants": {
+        "classic": {"power": 100, "speed": 80, "special": "balanced"},
+        "shadow": {"power": 85, "speed": 120, "special": "stealth"},
+        "cyber": {"power": 110, "speed": 90, "special": "tech"},
+        "fire": {"power": 130, "speed": 70, "special": "fire_immunity"},
+        "ice": {"power": 95, "speed": 85, "special": "ice_powers"},
+        "void": {"power": 150, "speed": 60, "special": "void_resistance"},
+        "time": {"power": 105, "speed": 100, "special": "time_slow"},
+        "quantum": {"power": 120, "speed": 110, "special": "phase_shift"}
+    },
+    "sprunkie_companions": {
+        "sonic": {"ability": "speed_boost", "rarity": "common", "cooldown": 30},
+        "shield": {"ability": "protection", "rarity": "uncommon", "cooldown": 45},
+        "heal": {"ability": "health_regen", "rarity": "rare", "cooldown": 60},
+        "power": {"ability": "damage_amp", "rarity": "epic", "cooldown": 90},
+        "portal": {"ability": "dimensional_travel", "rarity": "legendary", "cooldown": 120}
+    },
+    "voice_commands": {
+        "enabled": true,
+        "portal_activation": "Portal activate",
+        "companion_summon": "Sprunkie assist",
+        "ability_use": "Power up",
+        "dimensional_travel": "Take me to"
+    },
+    "ai_integration": {
+        "claude_mcp_endpoint": "http://localhost:8082",
+        "narrative_generation": true,
+        "companion_ai": true,
+        "procedural_worlds": true
+    },
+    "unity_settings": {
+        "version": "2023.3.f1",
+        "render_pipeline": "URP",
+        "target_platform": "PC",
+        "build_type": "Release"
+    }
+}

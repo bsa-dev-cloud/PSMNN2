@@ -1,0 +1,20 @@
+{
+  "brain": {
+    "max_nodes": 1000,
+    "evolution_rate": 0.1,
+    "consciousness_threshold": 0.8
+  },
+  "mcp": {
+    "max_agents": 10,
+    "task_timeout": 300
+  },
+  "business": {
+    "scan_interval": 3600,
+    "max_projects": 5
+  },
+  "gui": {
+    "host": "127.0.0.1",
+    "port": 8050,
+    "debug": false
+  }
+}
